@@ -1,2 +1,10 @@
 # Riktiga_Ordgissningsspel
 Det riktiga ordgissningsspelet, första var ett sten, sax eller påse spel
+
+Första lektionen vi arbetade med ordgissningspelet började vi med att planera vårt ordgissningsspel och vi funderade på hur vi skulle koda spelet. Vi började spelet med att importera random så att programmet skulle kunna välja ett slumpmässigt ord. Därefter klistrade vi in en lista med 100 olika ord skrivet av chatgpt och gjorde det till en variabel. Vi skapade också en lista på alla bokstäver som användaren får gissa.
+
+Andra lektionen använde vi random.choice för att välja ett slumpmässigt ord från våran inklistrad ordlista. Sedan skapade vi variabel för att hålla koll på användarens gissningar, felgissningar och antal försök. Vi följde instruktionerna och satte antalet gissningsförsök som användaren får till 10. Vi skapade även en while loop som kör så länge användaren inte har noll gissningar och inuti loopen lade vi en input(), så att användaren kan skriva in sin gissning.
+
+Under tredje lektionen lade vi till olika if-satser som kontrollerar om användaren har har gissat rätt eller fel. Vi gjorde även så att man inte kan gissa samma bokstav flera gånger och att om man gissar på något som inte är en bokstav då får man meddelandet "Ogiltigt gissning". Dessutom lade vi till en funktion som minskar antalet försök om användaren gissar fel och sparar alla felgissningar i en lista.
+
+Vår fjärde lektion då vi jobbade med ordgissningspelet arbetade vi med att färdigsställa spelet och göra koden felsäker.Vi gjorde också så att spelet skriver ut alla felgissningar och hur många försök spelaren har kvar. Till sist fixade vi så att programmet avgör om spelaren har gissat hela ordet eller om försöken har tagit slut. Beroende på resultatet får spelaren ett meddelande om den har vunnit eller förlorat. Vi gick även igenom koden och lade till kommentarer för att förklara vad de olika delarna gör.
