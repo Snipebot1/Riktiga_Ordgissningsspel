@@ -1,5 +1,6 @@
 
-import random  # Importerar random så att programmet kan välja ett slumpmässigt ord.
+
+import random # Importerar random så att programmet kan välja slumpmässiga ord.
 
 # En lista med alla ord som programmet kan välja mellan.
 ordlista = [
@@ -36,82 +37,86 @@ bokstäver = [
     'Å', 'Ä', 'Ö'
 ]
 
-ord = random.choice(ordlista)  # Väljer ett slumpmässigt ord från ordlistan.
+spela_igen = "ja" # Skapar en variabel som bestämmer om spelet ska spelas igen.
 
-felgissningar = []  # Sparar alla bokstäver som användaren har gissat fel.
-gissade_bokstäver = []  # Sparar alla bokstäver som användaren har gissat.
-gissning_försök = 10  # Bestämmer att användaren börjar med 10 försök.
 
-print("Du ska gissa ett ord, bokstav för bokstav, på 9 bokstäver") #skriver ut "Du ska gissa ett ord, bokstav för bokstav, på 9 bokstäver"
+ja_nej_lista=["ja", "nej"]  # Skapar en lista med de två tillåtna svaren när användaren får frågan om att spela igen.
 
-# Loopen fortsätter så länge användaren har mer än 0 försök kvar.
-while gissning_försök > 0:
+ 
+# Upprepar spelet så länge användaren svarar "ja".
+while spela_igen == "ja":
 
-    gissning = input("Ange en gissning ").lower()  # Ber användaren skriva en bokstav och gör om den till liten bokstav.
+    ord = random.choice(ordlista)  # Väljer ett slumpmässigt ord från ordlistan.
 
-    # Kontrollerar om användaren redan har gissat samma bokstav.
-    if gissning in gissade_bokstäver:
-        print("Du har redan gissat den bokstaven!")
-        continue  # Börjar om loopen utan att använda ett försök.
+    felgissningar = []  # Skapar en tom lista som sparar alla felaktiga gissningar.
+    gissade_bokstäver = [] # Skapar en tom lista som sparar alla bokstäver som användaren har gissat.
+    gissning_försök = 10 # Bestämmer att användaren börjar med 10 gissningsförsök.
 
-    gissade_bokstäver.append(gissning)  # Lägger till den nya gissningen i listan.
 
-    # Kontrollerar om den gissade bokstaven finns i det hemliga ordet.
-    if gissning in ord:
-        print("Rätt bokstav!") #skriver ut "Rätt bokstav!"
-        print(f"Du har {gissning_försök} gissningar kvar.") #skriver ut "Du har och sen hur många gissningar du har kvar"
+    print("Du ska gissa ett ord, bokstav för bokstav, på 9 bokstäver") # Skriver ut instruktionerna för spelet.
 
-    # Kontrollerar om användaren har skrivit något som inte är en bokstav.
-    elif gissning not in bokstäver:
-        print("Ogiltig gissning") # skriver ut "ogiltigt gissning"
-        print(f"Du har {gissning_försök} gissningar kvar.") #skriver ut hur många gissningar du har kvar
+    # Loopen fortsätter så länge användaren har mer än 0 försök kvar.
+    while gissning_försök > 0: # Ber användaren skriva en bokstav och gör om den till liten bokstav.
 
-    # Om bokstaven är giltig men inte finns i ordet räknas det som en felgissning.
-    else:
-        gissning_försök = gissning_försök - 1  # Tar bort ett försök.
-        print(f"Du har {gissning_försök} gissningar kvar.") #skriver ut hur många gissningar du har kvar
-        felgissningar.append(gissning)  # Sparar bokstaven i listan med felgissningar.
 
-    # Skriver ut alla bokstäver som användaren har gissat fel.
-    print("Felgissningar:", end=" ")
-    print(", ".join(felgissningar))  # Skriver ut bokstäverna separerade med kommatecken.
+        gissning = input("\nAnge en gissning: ").lower()
 
-    print("Ordet:", end=" ") #skriver ut "ordet:"
+        # Kontrollerar om användaren redan har gissat samma bokstav.
+        if gissning in gissade_bokstäver:
+            print("Du har redan gissat den bokstaven!") # skriver att bokstaven redan har gissats.
+            continue #Börjar om loopen utan att gå vidare till resten av koden.
 
-    # Går igenom varje bokstav i det hemliga ordet.
-    for bokstav in ord:
+        gissade_bokstäver.append(gissning)  # Lägger till den nya gissningen i listan med gissade bokstäver.
 
-        # Kontrollerar om bokstaven redan har gissats.
-        if bokstav in gissade_bokstäver:
-            print(bokstav, end=" ")  # Visar bokstaven om den har gissats rätt.
 
+        # Kontrollerar om den gissade bokstaven finns i det hemliga ordet.
+        if gissning in ord:
+            print("Rätt bokstav!") #skriver att användaren har gissat rätt.
+            print(f"Du har nu {gissning_försök} st. gissningar kvar.") # Visar hur många försök användaren har kvar.
+
+        # Kontrollerar om användaren har skrivit något som inte är en bokstav.
+        elif gissning not in bokstäver:
+            print("Ogiltig gissning")  #skriver att användaren har skrivit en ogiltig gissning.
+            print(f"Du har nu {gissning_försök} st. gissningar kvar.") #skriver hur många försök användaren har kvar
+            gissade_bokstäver.remove(gissning) # Tar bort den ogiltiga gissningen från listan.
+
+        # Om bokstaven är giltig men inte finns i ordet räknas det som en felgissning.
         else:
-            print("*", end=" ")  # Visar en stjärna om bokstaven inte har gissats.
+            gissning_försök -= 1 # Minskar antalet försök med 1.
+            print(f"Du har nu {gissning_försök} st. gissningar kvar.")# skriver hur många försök användaren har kvar.
+            felgissningar.append(gissning)  #Lägger till bokstaven i listan med felgissningar.
 
-    print("\n")  # Gör en tom rad för att göra utskriften tydligare.
+        # Skriver ut alla bokstäver som användaren har gissat fel.
+        print("Felgissningar:", ", ".join(felgissningar)) 
 
+        print("Ordet:", end=" ") # Skriver ut "Ordet:" utan att gå till nästa rad.
 
-# Kontrollerar om alla bokstäver i ordet har blivit gissade.
-if all(bokstav in gissade_bokstäver for bokstav in ord):
-    print("\nGrattis! Du gissade rätt ord:", ord) #skriver ut "Grattis! Du gissade rätt ord:"
+        # Går igenom varje bokstav i det hemliga ordet.
+        for bokstav in ord:
 
-
-# Kontrollerar om användaren har slut på försök.
-if gissning_försök == 0:
-    print("\nDu förlorade! Ordet var:", ord) #skriver ut "Du förlorade!, Order var:"
-
-
-
-
+            # Kontrollerar om bokstaven redan har gissats.
+            if bokstav in gissade_bokstäver:
+                print(bokstav, end=" ") # Visar bokstaven om användaren har gissat den.
 
 
+            else:
+                print("*", end=" ")  # Visar en stjärna om bokstaven inte har gissats ännu.
+
+        print("") # Gör en radbrytning så att nästa utskrift hamnar på en ny rad.
 
 
+        # Kontrollerar om alla bokstäver i ordet har blivit gissade.
+        if all(bokstav in gissade_bokstäver for bokstav in ord): #om alla bokstäverna i det hemliga ordet har gissats:
+            print("\nGrattis! Du gissade rätt ord:", ord) # skriver den att användaren har vunnit och visar det hemliga ordet.
+            break  # Avslutar den inre loopen 
 
 
+    # Kontrollerar om användaren har slut på försök.
+    if gissning_försök == 0:#om man har använt alla sina gissningar utan att ha gissat ordet:
+        print("\nDu förlorade! Ordet var:", ord) # skriver den att användaren har förlorat och visar det hemliga ordet.
 
+    spela_igen = input("\nVill du spela igen? (ja/nej): ").lower() # Frågar om användaren vill spela en ny omgång och gör svaret till små bokstäver.
+    while spela_igen not in ja_nej_lista: #om ens svar till om användaren vill spela igen inte finns i listan ja_nej_lista, så alltså om man inte skriver in ja eller nej:
+        spela_igen = input("\nVill du spela igen? (ja/nej): ").lower()#frågar den dig igen om du vill spela igen
 
-
-
-
-
+print("\nTack för att du spelade!") #Skriver ut ett avslutningsmeddelandet "Tack för att du spelade!" när användaren inte vill spela mer.
